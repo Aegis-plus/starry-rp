@@ -16,4 +16,7 @@ interface PersonaDao {
 
     @Query("DELETE FROM personas WHERE id = :id")
     suspend fun delete(id: String)
+
+    @Query("UPDATE personas SET is_default = (id = :id)")
+    suspend fun setDefault(id: String)
 }

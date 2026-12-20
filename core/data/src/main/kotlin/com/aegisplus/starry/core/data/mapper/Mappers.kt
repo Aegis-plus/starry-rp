@@ -2,11 +2,14 @@ package com.aegisplus.starry.core.data.mapper
 
 import com.aegisplus.starry.core.database.entity.CharacterEntity
 import com.aegisplus.starry.core.database.entity.ChatPreviewRow
+import com.aegisplus.starry.core.database.entity.PersonaEntity
 import com.aegisplus.starry.core.model.CardSpec
 import com.aegisplus.starry.core.model.Character
 import com.aegisplus.starry.core.model.Chat
 import com.aegisplus.starry.core.model.ChatPreview
 import com.aegisplus.starry.core.model.DepthPrompt
+import com.aegisplus.starry.core.model.Persona
+import com.aegisplus.starry.core.model.PersonaPosition
 import com.aegisplus.starry.core.model.Role
 
 internal fun CharacterEntity.toModel() = Character(
@@ -84,4 +87,28 @@ internal fun ChatPreviewRow.toModel() = ChatPreview(
     displayName = displayName ?: chat.title,
     avatarPath = avatarPath,
     lastMessage = lastMessage,
+)
+
+internal fun PersonaEntity.toModel() = Persona(
+    id = id,
+    name = name,
+    description = description,
+    position = PersonaPosition.fromSt(position),
+    depth = depth,
+    role = Role.fromSt(role),
+    avatarPath = avatarPath,
+    worldId = worldId,
+    isDefault = isDefault,
+)
+
+internal fun Persona.toEntity() = PersonaEntity(
+    id = id,
+    name = name,
+    description = description,
+    position = position.stValue,
+    depth = depth,
+    role = role.stValue,
+    avatarPath = avatarPath,
+    worldId = worldId,
+    isDefault = isDefault,
 )
