@@ -4,7 +4,7 @@ Perkiraan usaha di bawah untuk **1 developer Android berpengalaman** penuh
 waktu. Dengan bantuan AI coding dan tim lebih besar, waktunya bisa jauh lebih
 singkat, tapi urutannya tetap sama.
 
-## F0 — Fondasi (±1–2 minggu)
+## F0 — Fondasi (±1–2 minggu) ✅ selesai
 
 - Proyek Gradle multi-modul, version catalog, convention plugins, CI (GitHub
   Actions: build, lint, unit test, ktlint/detekt).
@@ -14,6 +14,11 @@ singkat, tapi urutannya tetap sama.
 - Harness golden test di `core:testing`.
 
 **Selesai jika:** app terpasang, tab berpindah, CI hijau.
+
+Catatan hasil F0: modul yang dibuat baru yang dibutuhkan F0; modul lain di
+dokumen 02 (`core:card`, `core:prompt`, `core:llm`, dst.) ditambahkan saat
+fasenya dimulai. Tab Karakter sudah bisa membuat, memfavoritkan, dan menghapus
+karakter (nama saja) untuk menguji alur Room → repository → UI.
 
 ## F1 — Core Chat / MVP (±5–7 minggu)
 

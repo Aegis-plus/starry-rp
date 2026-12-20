@@ -34,8 +34,8 @@
 | Tokenizer | JTokkit (tiktoken), tokenizer HF via JNI (fase lanjut), fallback estimasi | Lihat §8 |
 | Background | Foreground Service (tipe `dataSync`/`specialUse`) untuk generate; WorkManager untuk backup | Generate tetap jalan saat layar mati |
 | TTS | Android `TextToSpeech` + provider cloud | |
-| Tes | JUnit5, Turbine, MockWebServer, Compose UI test, Roborazzi (screenshot) | Golden test dari output ST |
-| Build | Gradle Kotlin DSL, version catalog, convention plugins | minSdk 26, targetSdk terbaru |
+| Tes | JUnit4 + kotlin-test, Turbine, MockWebServer, Compose UI test, Roborazzi (screenshot) | Golden test dari output ST |
+| Build | Gradle 9.9, AGP 9.5 (Kotlin bawaan AGP), Kotlin 2.4, version catalog, convention plugins | minSdk 26, compileSdk 37.2, targetSdk 37 |
 | Package | `applicationId = "com.aegisplus.starry"` | Modul: `com.aegisplus.starry.core.prompt`, `com.aegisplus.starry.feature.chat`, dst |
 
 ## 3. Struktur modul Gradle

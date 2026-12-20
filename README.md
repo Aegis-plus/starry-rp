@@ -5,8 +5,43 @@ Repositori `starry-rp` ini berisi **rencana arsitektur** untuk menulis ulang fun
 roleplay & chat karakter) menjadi **aplikasi Android native** dengan
 **Kotlin + Jetpack Compose + Material 3**, mobile first.
 
-Belum ada kode aplikasi di sini. Isinya dokumen yang menjadi pegangan sebelum
-implementasi dimulai.
+Status: **Fase F0 (fondasi) selesai.** Kerangka app sudah bisa di-build dan
+dipasang: 4 tab (Chat, Karakter, Pustaka, Setelan), tema Material 3 Starry,
+database Room, penyimpanan API key terenkripsi, dan CI. Fitur chat dengan LLM
+belum ada; itu fase F1. Lihat [docs/07-ROADMAP.md](docs/07-ROADMAP.md).
+
+## Build
+
+Kebutuhan: JDK 17+ (diuji dengan JDK 21) dan Android SDK dengan
+`platforms;android-37.2`.
+
+```bash
+./gradlew :app:assembleDebug      # APK: app/build/outputs/apk/debug/app-debug.apk
+./gradlew test                    # unit test semua modul
+./gradlew :app:lintDebug          # lint
+```
+
+Atau buka folder ini di Android Studio versi terbaru. Setiap push ke `main`
+menjalankan GitHub Actions yang membangun APK debug (bisa diunduh dari tab
+Actions → artifact `starry-debug-apk`).
+
+## Struktur modul
+
+```
+app/                 shell app, navigasi 4 tab (NavigationSuiteScaffold)
+build-logic/         convention plugin Gradle
+core/common          util JVM: dispatcher, ID, format tanggal ST
+core/model           model domain (Character, Chat, ChatMessage, Persona, ...)
+core/designsystem    tema Material 3 Starry (indigo + emas), komponen bersama
+core/database        Room: karakter, persona, chat, pesan, swipe
+core/datastore       pengaturan app (DataStore) + SecretStore (Tink + Keystore)
+core/data            repository
+core/testing         harness golden test
+feature/home         tab Chat
+feature/characters   tab Karakter
+feature/library      tab Pustaka
+feature/settings     tab Setelan
+```
 
 > **Starry** adalah nama app ini. App ini proyek independen, bukan produk
 > resmi SillyTavern: jangan memakai nama dan logo "SillyTavern" di app yang

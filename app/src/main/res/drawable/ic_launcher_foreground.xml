@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Starry icon: a chat bubble holding a gold star. Content stays inside the 66dp safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,34h32a8,8 0,0 1,8 8v20a8,8 0,0 1,-8 8h-22l-10,9v-9h0a8,8 0,0 1,-8 -8v-20a8,8 0,0 1,8 -8z" />
+    <group android:translateX="-2" android:translateY="1.5">
+        <path
+            android:fillColor="@color/starry_gold"
+            android:pathData="M54.00,37.50 L57.29,45.97 L66.36,46.48 L59.33,52.23 L61.64,61.02 L54.00,56.10 L46.36,61.02 L48.67,52.23 L41.64,46.48 L50.71,45.97 Z" />
+    </group>
+    <group android:translateX="6" android:translateY="-3">
+        <path
+            android:fillColor="@color/starry_gold"
+            android:pathData="M76.00,25.50 L77.12,28.46 L80.28,28.61 L77.81,30.59 L78.65,33.64 L76.00,31.90 L73.35,33.64 L74.19,30.59 L71.72,28.61 L74.88,28.46 Z" />
+    </group>
+</vector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_home_title">Starry</string>
+    <string name="feature_home_empty_title">Belum ada chat</string>
+    <string name="feature_home_empty_body">Pilih karakter untuk memulai percakapan pertamamu. Import karakter hadir di pembaruan berikutnya.</string>
+    <string name="feature_home_browse_characters">Lihat karakter</string>
+</resources>

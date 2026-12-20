@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_library_title">Pustaka</string>
+    <string name="feature_library_world_info">World Info</string>
+    <string name="feature_library_world_info_body">Lorebook yang menambah konteks saat kata kunci muncul</string>
+    <string name="feature_library_personas">Persona</string>
+    <string name="feature_library_personas_body">Siapa kamu di dalam chat: nama, avatar, deskripsi</string>
+    <string name="feature_library_presets">Preset</string>
+    <string name="feature_library_presets_body">Sampler, template instruct dan context, system prompt</string>
+    <string name="feature_library_regex">Regex</string>
+    <string name="feature_library_regex_body">Cari dan ganti pada pesan dan prompt</string>
+    <string name="feature_library_quick_replies">Quick Reply</string>
+    <string name="feature_library_quick_replies_body">Tombol sekali tap di atas kotak pesan</string>
+    <string name="feature_library_coming">Fase %1$s</string>
+</resources>

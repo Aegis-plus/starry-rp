@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_characters_title">Characters</string>
+    <string name="feature_characters_new">New</string>
+    <string name="feature_characters_new_title">New character</string>
+    <string name="feature_characters_name">Name</string>
+    <string name="feature_characters_create">Create</string>
+    <string name="feature_characters_empty_title">No characters yet</string>
+    <string name="feature_characters_empty_body">Create one with the New button. Importing SillyTavern character cards (PNG, JSON, CharX) arrives in the next update.</string>
+    <string name="feature_characters_favorite">Add to favorites</string>
+    <string name="feature_characters_unfavorite">Remove from favorites</string>
+    <string name="feature_characters_delete_title">Delete %1$s?</string>
+    <string name="feature_characters_delete_body">The character and all of their chats will be deleted. This cannot be undone.</string>
+    <string name="feature_characters_delete">Delete</string>
+</resources>

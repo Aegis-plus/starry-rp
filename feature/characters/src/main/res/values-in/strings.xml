@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_characters_title">Karakter</string>
+    <string name="feature_characters_new">Baru</string>
+    <string name="feature_characters_new_title">Karakter baru</string>
+    <string name="feature_characters_name">Nama</string>
+    <string name="feature_characters_create">Buat</string>
+    <string name="feature_characters_empty_title">Belum ada karakter</string>
+    <string name="feature_characters_empty_body">Buat karakter dengan tombol Baru. Import kartu karakter SillyTavern (PNG, JSON, CharX) hadir di pembaruan berikutnya.</string>
+    <string name="feature_characters_favorite">Tambah ke favorit</string>
+    <string name="feature_characters_unfavorite">Hapus dari favorit</string>
+    <string name="feature_characters_delete_title">Hapus %1$s?</string>
+    <string name="feature_characters_delete_body">Karakter ini beserta semua chat-nya akan dihapus. Tindakan ini tidak bisa dibatalkan.</string>
+    <string name="feature_characters_delete">Hapus</string>
+</resources>

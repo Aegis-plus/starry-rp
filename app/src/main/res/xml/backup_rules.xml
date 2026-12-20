@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and lower. API keys never leave the device through backup. -->
+<full-backup-content>
+    <exclude domain="sharedpref" path="starry_secrets.xml" />
+    <exclude domain="sharedpref" path="starry_secrets_keyset.xml" />
+</full-backup-content>

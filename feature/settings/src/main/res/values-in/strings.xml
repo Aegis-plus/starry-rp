@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_settings_title">Setelan</string>
+    <string name="feature_settings_appearance">Tampilan</string>
+    <string name="feature_settings_theme">Tema</string>
+    <string name="feature_settings_theme_system">Sistem</string>
+    <string name="feature_settings_theme_light">Terang</string>
+    <string name="feature_settings_theme_dark">Gelap</string>
+    <string name="feature_settings_amoled">Malam AMOLED</string>
+    <string name="feature_settings_amoled_body">Latar hitam pekat di tema gelap</string>
+    <string name="feature_settings_dynamic_color">Warna wallpaper</string>
+    <string name="feature_settings_dynamic_color_body">Pakai warna dari wallpaper, bukan indigo dan emas khas Starry</string>
+    <string name="feature_settings_chat_style">Gaya chat</string>
+    <string name="feature_settings_chat_style_bubble">Bubble</string>
+    <string name="feature_settings_chat_style_flat">Datar</string>
+    <string name="feature_settings_chat_style_document">Dokumen</string>
+    <string name="feature_settings_about">Tentang</string>
+    <string name="feature_settings_version">Versi</string>
+    <string name="feature_settings_source">Kode sumber</string>
+    <string name="feature_settings_license">Lisensi</string>
+    <string name="feature_settings_license_body">GNU AGPL v3.0</string>
+    <string name="feature_settings_credit">Berbasis SillyTavern</string>
+    <string name="feature_settings_credit_body">Starry adalah port Android independen dari fitur-fitur SillyTavern. Tidak berafiliasi dengan tim SillyTavern.</string>
+</resources>

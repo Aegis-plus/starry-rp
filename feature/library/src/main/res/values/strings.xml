@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_library_title">Library</string>
+    <string name="feature_library_world_info">World Info</string>
+    <string name="feature_library_world_info_body">Lorebooks that add context when keywords appear</string>
+    <string name="feature_library_personas">Personas</string>
+    <string name="feature_library_personas_body">Who you are in a chat: name, avatar, description</string>
+    <string name="feature_library_presets">Presets</string>
+    <string name="feature_library_presets_body">Samplers, instruct and context templates, system prompts</string>
+    <string name="feature_library_regex">Regex</string>
+    <string name="feature_library_regex_body">Find and replace on messages and prompts</string>
+    <string name="feature_library_quick_replies">Quick Replies</string>
+    <string name="feature_library_quick_replies_body">One-tap buttons above the message box</string>
+    <string name="feature_library_coming">Phase %1$s</string>
+</resources>
