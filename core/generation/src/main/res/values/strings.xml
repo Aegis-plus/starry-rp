@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_generation_channel_progress">Generation</string>
+    <string name="core_generation_channel_progress_description">Shown while a reply is being written</string>
+    <string name="core_generation_channel_done">Replies</string>
+    <string name="core_generation_channel_done_description">A reply finished while Starry was in the background</string>
+    <string name="core_generation_starting">Starting…</string>
+    <string name="core_generation_writing">%1$s is writing…</string>
+    <string name="core_generation_writing_many">Writing %1$d replies…</string>
+    <string name="core_generation_thinking">Thinking…</string>
+    <string name="core_generation_stop">Stop</string>
+    <string name="core_generation_reply_ready">%1$s replied</string>
+    <string name="core_generation_reply_failed">The reply could not be generated</string>
+</resources>

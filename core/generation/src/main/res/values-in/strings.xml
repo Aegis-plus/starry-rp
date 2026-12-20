@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="core_generation_channel_progress">Pembuatan balasan</string>
+    <string name="core_generation_channel_progress_description">Tampil selama balasan sedang ditulis</string>
+    <string name="core_generation_channel_done">Balasan</string>
+    <string name="core_generation_channel_done_description">Balasan selesai saat Starry berada di latar belakang</string>
+    <string name="core_generation_starting">Memulai…</string>
+    <string name="core_generation_writing">%1$s sedang menulis…</string>
+    <string name="core_generation_writing_many">Menulis %1$d balasan…</string>
+    <string name="core_generation_thinking">Berpikir…</string>
+    <string name="core_generation_stop">Berhenti</string>
+    <string name="core_generation_reply_ready">%1$s membalas</string>
+    <string name="core_generation_reply_failed">Balasan tidak bisa dibuat</string>
+</resources>
