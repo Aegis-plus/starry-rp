@@ -2,6 +2,8 @@ package com.aegisplus.starry.core.data.di
 
 import com.aegisplus.starry.core.data.repository.CharacterRepository
 import com.aegisplus.starry.core.data.repository.ChatRepository
+import com.aegisplus.starry.core.data.repository.ConnectionRepository
+import com.aegisplus.starry.core.data.repository.InMemoryConnectionRepository
 import com.aegisplus.starry.core.data.repository.DataStoreSettingsRepository
 import com.aegisplus.starry.core.data.repository.RoomCharacterRepository
 import com.aegisplus.starry.core.data.repository.RoomChatRepository
@@ -18,6 +20,7 @@ import java.time.Clock
 internal abstract class DataModule {
     @Binds abstract fun characters(impl: RoomCharacterRepository): CharacterRepository
     @Binds abstract fun chats(impl: RoomChatRepository): ChatRepository
+    @Binds abstract fun connections(impl: InMemoryConnectionRepository): ConnectionRepository
     @Binds abstract fun settings(impl: DataStoreSettingsRepository): SettingsRepository
 
     companion object {

@@ -40,6 +40,9 @@ dependencies {
     implementation(project(":feature:characters"))
     implementation(project(":feature:library"))
     implementation(project(":feature:settings"))
+    implementation(project(":feature:chat"))
+    implementation(project(":feature:connections"))
+    implementation(project(":core:generation"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)

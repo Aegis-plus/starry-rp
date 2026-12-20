@@ -12,6 +12,8 @@ data class Chat(
     val createdAt: Instant,
     val updatedAt: Instant,
     val messageCount: Int = 0,
+    /** SillyTavern `chat_metadata`, kept whole for lossless export. */
+    val metadataJson: String = "{}",
 )
 
 /** Chat list row: chat plus what the list needs to draw it. */
@@ -36,6 +38,8 @@ data class ChatMessage(
     val activeSwipe: Int = 0,
     val hidden: Boolean = false,
     val sendDate: Instant,
+    /** SillyTavern `extra{}`, kept whole for lossless export. */
+    val extraJson: String = "{}",
 ) {
     val text: String get() = swipes.getOrNull(activeSwipe)?.text.orEmpty()
 }
@@ -47,6 +51,9 @@ data class Swipe(
     val reasoningDurationMs: Long? = null,
     val genStarted: Instant? = null,
     val genFinished: Instant? = null,
+    val api: String? = null,
     val model: String? = null,
     val tokenCount: Int? = null,
+    /** SillyTavern `swipe_info[i]`, kept whole for lossless export. */
+    val infoJson: String = "{}",
 )

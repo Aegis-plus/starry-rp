@@ -4,6 +4,7 @@ import com.aegisplus.starry.core.common.newId
 import com.aegisplus.starry.core.data.mapper.toEntity
 import com.aegisplus.starry.core.data.mapper.toModel
 import com.aegisplus.starry.core.database.dao.CharacterDao
+import com.aegisplus.starry.core.model.CardExportFormat
 import com.aegisplus.starry.core.model.Character
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -19,6 +20,16 @@ interface CharacterRepository {
     suspend fun save(character: Character)
     suspend fun setFavorite(id: String, favorite: Boolean)
     suspend fun delete(id: String)
+
+    /**
+     * F1 CONTRACT (owner: agent A). Imports a card file (PNG/JSON V1/V2/V3), stores its avatar
+     * under filesDir and returns the saved character.
+     * @throws com.aegisplus.starry.core.card.CardParseException
+     */
+    suspend fun importCard(bytes: ByteArray, fileName: String? = null): Character
+
+    /** F1 CONTRACT (owner: agent A). Exports the character as a card file. */
+    suspend fun exportCard(id: String, format: CardExportFormat): ByteArray
 }
 
 @Singleton
@@ -43,4 +54,10 @@ internal class RoomCharacterRepository @Inject constructor(
     override suspend fun setFavorite(id: String, favorite: Boolean) = dao.setFavorite(id, favorite)
 
     override suspend fun delete(id: String) = dao.delete(id)
+
+    override suspend fun importCard(bytes: ByteArray, fileName: String?): Character =
+        TODO("agent A")
+
+    override suspend fun exportCard(id: String, format: CardExportFormat): ByteArray =
+        TODO("agent A")
 }

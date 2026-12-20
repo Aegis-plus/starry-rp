@@ -5,6 +5,9 @@ import java.time.Instant
 /** Character Card spec the card was imported from. */
 enum class CardSpec { V1, V2, V3 }
 
+/** File format for exporting a character card. */
+enum class CardExportFormat { Png, Json }
+
 /**
  * A character, with the fields of Character Card V2/V3 that Starry edits.
  * Everything else from the original card is kept in [rawJson] so export is lossless.

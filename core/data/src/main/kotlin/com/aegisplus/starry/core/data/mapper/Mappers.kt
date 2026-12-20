@@ -79,6 +79,7 @@ internal fun ChatPreviewRow.toModel() = ChatPreview(
         createdAt = chat.createdAt,
         updatedAt = chat.updatedAt,
         messageCount = chat.messageCount,
+        metadataJson = chat.metadataJson,
     ),
     displayName = displayName ?: chat.title,
     avatarPath = avatarPath,
