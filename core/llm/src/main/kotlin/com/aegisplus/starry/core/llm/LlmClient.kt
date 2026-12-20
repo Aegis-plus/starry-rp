@@ -4,7 +4,6 @@ import com.aegisplus.starry.core.model.ApiProvider
 import com.aegisplus.starry.core.model.PromptMessage
 import com.aegisplus.starry.core.model.SamplerSettings
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 
 /** Where and how to connect. [apiKey] comes from SecretStore; never log it. */
 data class LlmConnection(
@@ -12,12 +11,28 @@ data class LlmConnection(
     val baseUrl: String,
     val apiKey: String?,
     val model: String,
+    /**
+     * Claude / Gemini: send leading system messages as the API's system prompt
+     * (ST `use_sysprompt`, default off: system messages become user messages).
+     */
+    val useSystemPrompt: Boolean = false,
+    /** Ask for and emit the API's separate reasoning (ST `show_thoughts`, default on). */
+    val includeReasoning: Boolean = true,
 )
 
 sealed interface GenerationRequest {
     val sampler: SamplerSettings
 
-    data class Chat(val messages: List<PromptMessage>, override val sampler: SamplerSettings) : GenerationRequest
+    data class Chat(
+        val messages: List<PromptMessage>,
+        override val sampler: SamplerSettings,
+        /** Claude: text the reply is forced to start with (ST `assistant_prefill`); empty = none. */
+        val assistantPrefill: String = "",
+        /** `{{user}}`, used to prefix example dialogue for APIs without `name` support. */
+        val userName: String = "",
+        /** `{{char}}`, used to prefix example dialogue for APIs without `name` support. */
+        val charName: String = "",
+    ) : GenerationRequest
 
     data class Text(val prompt: String, val stop: List<String>, override val sampler: SamplerSettings) : GenerationRequest
 }
@@ -59,19 +74,10 @@ interface LlmClient {
     suspend fun testConnection(connection: LlmConnection): ConnectionTestResult
 
     companion object {
-        /** Default implementation. */
-        fun create(): LlmClient = StubLlmClient
+        /**
+         * Default implementation (OkHttp). [logger] receives one line per request with
+         * secrets redacted; null = no logging.
+         */
+        fun create(logger: ((String) -> Unit)? = null): LlmClient = DefaultLlmClient(logger = logger)
     }
-}
-
-/** Placeholder until agent B lands the real client. */
-private object StubLlmClient : LlmClient {
-    override fun stream(connection: LlmConnection, request: GenerationRequest) = flow<StreamEvent> {
-        throw LlmException("LLM client not implemented yet")
-    }
-
-    override suspend fun listModels(connection: LlmConnection) = emptyList<ModelInfo>()
-
-    override suspend fun testConnection(connection: LlmConnection) =
-        ConnectionTestResult.Failure("Not implemented yet")
 }
