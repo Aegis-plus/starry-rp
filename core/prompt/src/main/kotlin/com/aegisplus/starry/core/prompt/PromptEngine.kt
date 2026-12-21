@@ -8,6 +8,8 @@ import com.aegisplus.starry.core.model.Persona
 import com.aegisplus.starry.core.model.PromptMessage
 import com.aegisplus.starry.core.model.Role
 import com.aegisplus.starry.core.model.SamplerSettings
+import com.aegisplus.starry.core.prompt.macro.MacroVariables
+import com.aegisplus.starry.core.prompt.template.StTemplates
 import java.time.ZonedDateTime
 
 /**
@@ -39,6 +41,25 @@ data class PromptRequest(
     val systemPrompt: String? = null,
     /** Clock for `{{time}}`, `{{date}}`, ... */
     val now: ZonedDateTime = ZonedDateTime.now(),
+    /** Chat id (ST chat file name); seeds `{{pick}}`. */
+    val chatId: String = "",
+    /** Chat-local variables (`chat_metadata.variables`); macros may change them. */
+    val localVariables: MacroVariables = MacroVariables(),
+    /** Global variables; macros may change them. */
+    val globalVariables: MacroVariables = MacroVariables(),
+    /** World Info text before/after the character definitions (F2). */
+    val worldInfoBefore: String = "",
+    val worldInfoAfter: String = "",
+    /** Author's Note text (F2); empty = none. */
+    val authorsNote: String = "",
+    /** 0 in prompt, 1 in chat, 2 before prompt. */
+    val authorsNotePosition: Int = 1,
+    val authorsNoteDepth: Int = 4,
+    val authorsNoteRole: Role = Role.System,
+    /** Quiet prompt (background generation instruction). */
+    val quietPrompt: String = "",
+    /** Whether the backend supports assistant prefill (Claude), for continue-prefill. */
+    val supportsAssistantPrefill: Boolean = false,
 )
 
 /** A ready-to-send prompt. */
@@ -64,41 +85,93 @@ interface PromptEngine {
      */
     fun cleanReply(raw: String, request: PromptRequest): String
 
+    /** Stop strings for a Text Completion request, in ST order (empty list for Chat Completion customs). */
+    fun stoppingStrings(request: PromptRequest): List<String> = emptyList()
+
     companion object {
         /** Default implementation. */
-        fun create(): PromptEngine = StubPromptEngine
+        fun create(): PromptEngine = StPromptEngine()
     }
-}
-
-/** Placeholder until agent C lands the real engine. */
-private object StubPromptEngine : PromptEngine {
-    override fun build(request: PromptRequest): BuiltPrompt {
-        val msgs = buildList {
-            add(PromptMessage(Role.System, request.character.description))
-            request.history.filterNot { it.hidden }.forEach {
-                add(PromptMessage(if (it.role == com.aegisplus.starry.core.model.MessageRole.User) Role.User else Role.Assistant, it.text))
-            }
-        }
-        return when (request.family) {
-            ApiFamily.ChatCompletion -> BuiltPrompt.Chat(msgs, 0)
-            ApiFamily.TextCompletion -> BuiltPrompt.Text(msgs.joinToString("\n") { it.content }, emptyList(), 0)
-        }
-    }
-
-    override fun cleanReply(raw: String, request: PromptRequest) = raw.trim()
 }
 
 /** Reply split into reasoning (`<think>...</think>` or similar) and visible content. */
 data class ParsedReasoning(val reasoning: String?, val content: String)
 
-/** F1 CONTRACT (owner: agent C). ST reasoning auto-parse (default prefix `<think>\n`, suffix `\n</think>`). */
+/**
+ * ST reasoning parsing (`public/scripts/reasoning.js`, default template prefix `<think>`,
+ * suffix `</think>`).
+ */
 object ReasoningParser {
-    fun parse(text: String): ParsedReasoning = ParsedReasoning(null, text)
+    const val DEFAULT_PREFIX = "<think>"
+    const val DEFAULT_SUFFIX = "</think>"
+
+    /**
+     * `parseReasoningFromString(str, { strict })`: in strict mode the block must start the text
+     * (after whitespace). An unclosed block at the start is treated as all reasoning.
+     */
+    fun parse(text: String, prefix: String = DEFAULT_PREFIX, suffix: String = DEFAULT_SUFFIX, strict: Boolean = true): ParsedReasoning {
+        val regex = Regex((if (strict) "^\\s*?" else "") + Regex.escape(prefix) + "(.*?)" + Regex.escape(suffix), RegexOption.DOT_MATCHES_ALL)
+        val m = regex.find(text)
+        if (m != null) {
+            val content = text.removeRange(m.range)
+            return ParsedReasoning(m.groupValues[1].trim(), content.trim())
+        }
+        val trimmed = text.trimStart()
+        if (trimmed.startsWith(prefix)) return ParsedReasoning(trimmed.removePrefix(prefix).trim(), "")
+        return ParsedReasoning(null, text)
+    }
+
+    /** Incremental parser for streamed text: feed deltas, read [reasoning] and [content]. */
+    class Streaming(private val prefix: String = DEFAULT_PREFIX, private val suffix: String = DEFAULT_SUFFIX) {
+        private val raw = StringBuilder()
+
+        /** Reasoning so far, null if the reply has no reasoning block. */
+        var reasoning: String? = null
+            private set
+
+        /** Visible content so far. */
+        var content: String = ""
+            private set
+
+        /** True while inside an unclosed reasoning block. */
+        var isThinking: Boolean = false
+            private set
+
+        fun feed(delta: String) {
+            raw.append(delta)
+            val text = raw.toString()
+            val lead = text.trimStart()
+            when {
+                lead.isEmpty() -> Unit
+                lead.startsWith(prefix) -> {
+                    val body = lead.substring(prefix.length)
+                    val end = body.indexOf(suffix)
+                    if (end < 0) {
+                        isThinking = true
+                        reasoning = body.trim()
+                        content = ""
+                    } else {
+                        isThinking = false
+                        reasoning = body.substring(0, end).trim()
+                        content = body.substring(end + suffix.length).trimStart()
+                    }
+                }
+                prefix.startsWith(lead) -> {
+                    // Could still become a reasoning block; hold back.
+                    content = ""
+                }
+                else -> {
+                    isThinking = false
+                    content = text
+                }
+            }
+        }
+    }
 }
 
-/** F1 CONTRACT (owner: agent C). Names of built-in templates, for pickers in the UI. */
+/** Names of built-in templates, for pickers in the UI. */
 object BuiltInTemplates {
-    val instructTemplateNames: List<String> = emptyList()
-    val contextTemplateNames: List<String> = emptyList()
+    val instructTemplateNames: List<String> get() = StTemplates.instructNames
+    val contextTemplateNames: List<String> get() = StTemplates.contextNames
     val promptPresetNames: List<String> = listOf("Default")
 }
