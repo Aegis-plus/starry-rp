@@ -21,4 +21,7 @@
     <string name="feature_settings_license_body">GNU AGPL v3.0</string>
     <string name="feature_settings_credit">Berbasis SillyTavern</string>
     <string name="feature_settings_credit_body">Starry adalah port Android independen dari fitur-fitur SillyTavern. Tidak berafiliasi dengan tim SillyTavern.</string>
+    <string name="feature_settings_ai">AI</string>
+    <string name="feature_settings_connections">Koneksi</string>
+    <string name="feature_settings_connections_body">API, model, dan setelan generasi</string>
 </resources>

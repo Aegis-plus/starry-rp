@@ -1,5 +1,6 @@
 package com.aegisplus.starry.feature.home
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +12,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.LargeTopAppBar
 import androidx.compose.material3.ListItem
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
@@ -32,10 +34,11 @@ import com.aegisplus.starry.core.model.ChatPreview
 @Composable
 internal fun HomeRoute(
     onBrowseCharacters: () -> Unit,
+    onOpenChat: (String) -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    HomeScreen(state = state, onBrowseCharacters = onBrowseCharacters)
+    HomeScreen(state = state, onBrowseCharacters = onBrowseCharacters, onOpenChat = onOpenChat)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -43,6 +46,7 @@ internal fun HomeRoute(
 internal fun HomeScreen(
     state: HomeUiState,
     onBrowseCharacters: () -> Unit,
+    onOpenChat: (String) -> Unit = {},
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     Scaffold(
@@ -72,7 +76,9 @@ internal fun HomeScreen(
                 )
             } else {
                 LazyColumn(Modifier.fillMaxSize().padding(padding)) {
-                    items(state.chats, key = { it.chat.id }) { ChatRow(it) }
+                    items(state.chats, key = { it.chat.id }) {
+                        ChatRow(it, writing = it.chat.id in state.writing, onClick = { onOpenChat(it.chat.id) })
+                    }
                 }
             }
         }
@@ -80,15 +86,20 @@ internal fun HomeScreen(
 }
 
 @Composable
-private fun ChatRow(preview: ChatPreview) {
+private fun ChatRow(preview: ChatPreview, writing: Boolean, onClick: () -> Unit) {
     ListItem(
-        leadingContent = { StarryAvatar(preview.displayName) },
+        modifier = Modifier.clickable(onClick = onClick),
+        leadingContent = { StarryAvatar(preview.displayName, imagePath = preview.avatarPath) },
         supportingContent = {
-            Text(
-                preview.lastMessage ?: preview.chat.title,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
+            if (writing) {
+                Text(stringResource(R.string.feature_home_writing), color = MaterialTheme.colorScheme.primary)
+            } else {
+                Text(
+                    preview.lastMessage ?: preview.chat.title,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
         },
     ) { Text(preview.displayName, maxLines = 1, overflow = TextOverflow.Ellipsis) }
 }

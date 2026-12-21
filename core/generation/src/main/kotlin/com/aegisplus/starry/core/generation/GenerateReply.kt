@@ -133,9 +133,15 @@ class GenerateReply @Inject constructor(
             contextTemplate = profile.contextTemplate,
             systemPrompt = profile.systemPrompt,
             now = ZonedDateTime.now(clock),
+            chatId = chatId,
         )
         val generationRequest = when (val built = promptEngine.build(request)) {
-            is BuiltPrompt.Chat -> GenerationRequest.Chat(built.messages, profile.sampler)
+            is BuiltPrompt.Chat -> GenerationRequest.Chat(
+                messages = built.messages,
+                sampler = profile.sampler,
+                userName = persona.name,
+                charName = character.name,
+            )
             is BuiltPrompt.Text -> GenerationRequest.Text(built.prompt, built.stop, profile.sampler)
         }
         return Setup(

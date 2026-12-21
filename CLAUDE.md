@@ -11,23 +11,32 @@ tanpa server. Lisensi **AGPL-3.0** (karya turunan SillyTavern).
 
 ## Status proyek
 
-Terakhir diperbarui: 2026-12-20
+Terakhir diperbarui: 2026-12-21
 
 | Fase | Isi | Status |
 |---|---|---|
 | Rencana | `docs/01`–`docs/07` | ✅ selesai |
 | **F0** Fondasi | multi-modul, convention plugins, tema M3, navigasi 4 tab, Room, DataStore, Tink SecretStore, harness golden test, CI | ✅ selesai (commit `6c44068`) |
-| **F1** Core Chat (MVP) | import kartu, koneksi LLM + streaming, mesin prompt v1, layar chat, persona, GenerationService | ⏳ berikutnya, belum dimulai |
-| F2–F6 | lihat `docs/07-ROADMAP.md` | belum |
+| **F1** Core Chat (MVP) | import kartu, koneksi LLM + streaming, mesin prompt v1, layar chat, persona, GenerationService | ✅ selesai (belum diuji di perangkat) |
+| **F2** | World Info, dll. (lihat `docs/07-ROADMAP.md`) | ⏳ berikutnya |
+| F3–F6 | lihat `docs/07-ROADMAP.md` | belum |
 
-**Yang sudah berfungsi di app:** 4 tab (Chat, Karakter, Pustaka, Setelan);
-Karakter bisa dibuat (nama saja), difavoritkan, dihapus; Setelan tema
-(sistem/terang/gelap, AMOLED, warna wallpaper, gaya chat) tersimpan di DataStore.
-**Belum ada:** chat dengan LLM, import kartu, koneksi API, World Info, dll.
+**Yang sudah berfungsi di app (F1):**
+- Karakter: import kartu ST (PNG V2/V3, JSON, CharX) lewat SAF, editor semua field
+  (sapaan alternatif, override prompt, character's note), ganti avatar, ekspor PNG/JSON,
+  karakter contoh orisinal "Mira" saat pertama kali dibuka.
+- Koneksi (Setelan → Koneksi): profil OpenAI-kompatibel (OpenAI, OpenRouter, DeepSeek, Groq,
+  xAI, Mistral, custom), Claude, Gemini, KoboldCpp, llama.cpp, Ollama, Ooba, Tabby; API key di
+  SecretStore; ambil daftar model; uji koneksi; sampler; template instruct/konteks bawaan ST.
+- Chat: streaming, swipe, regenerate, continue, impersonate, edit/salin/hapus/sembunyikan,
+  blok reasoning, markdown, daftar chat per karakter, ekspor JSONL ST, GenerationService
+  (foreground + tombol Stop) agar balasan tidak terputus saat app di latar belakang.
+- Persona (Pustaka → Persona), tab Chat berisi chat terbaru.
+- `core:prompt`: port `Generate()` ST 1.19.1 (macro engine baru, Prompt Manager Chat
+  Completion, story string + instruct Text Completion, stopping strings, cleanUpMessage).
+  Expected output test diturunkan tangan dari kode ST, belum dari dry-run ST sungguhan.
 
-**Keputusan yang menunggu user:** F1 dikerjakan 4 agen paralel
-(A `core:card`, B `core:llm`, C `core:prompt`, D UI chat + editor karakter)
-atau berurutan oleh satu agen.
+**Belum ada:** World Info, Author's Note UI, regex, Quick Replies, grup, import setelan ST.
 
 Perbarui bagian ini setiap kali sebuah fase atau bagian besar selesai.
 
@@ -86,6 +95,16 @@ export ANDROID_HOME=$HOME/.android-sdk     # atau tulis sdk.dir di local.propert
 - `ListItem` Material3 1.5: pakai overload baru dengan headline sebagai trailing
   lambda (`ListItem(leadingContent = ...) { Text(...) }`); overload `headlineContent =` deprecated.
 - Room `@Upsert` mengembalikan -1 saat update; pakai `@Insert` bila butuh ID baru.
+- Material3 1.5: `ExposedDropdownMenu` adalah extension top-level — wajib
+  `import androidx.compose.material3.ExposedDropdownMenu`.
+- `NavigationSuiteScaffold` dengan `navigationSuiteItems =` memakai parameter `layoutType`
+  (bukan `navigationSuiteType`). Bar tab disembunyikan (`NavigationSuiteType.None`) di luar 4 tab.
+- Lint error `LocalContextGetResourceValueCall`: ambil string di Compose lewat
+  `LocalResources.current.getString(...)`, bukan `LocalContext.current.getString(...)`.
+- Modul Android baru wajib punya `consumer-rules.pro` (boleh kosong), kalau tidak lint gagal.
+- Cleartext http diizinkan global di `network_security_config.xml` (NSC tidak bisa rentang IP);
+  `core:llm` (`Http.kt` + `UrlSecurity`) yang menolak http ke host non-lokal.
+- KDoc berisi `/*` (mis. path `st/*.json`) membuka komentar bersarang → "Unclosed comment".
 
 ## Arsitektur & konvensi kode
 

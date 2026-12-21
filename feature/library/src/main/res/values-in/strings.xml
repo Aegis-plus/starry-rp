@@ -12,4 +12,18 @@
     <string name="feature_library_quick_replies">Quick Reply</string>
     <string name="feature_library_quick_replies_body">Tombol sekali tap di atas kotak pesan</string>
     <string name="feature_library_coming">Fase %1$s</string>
+    <string name="feature_library_back">Kembali</string>
+    <string name="feature_library_save">Simpan</string>
+    <string name="feature_library_delete">Hapus</string>
+    <string name="feature_library_persona_new">Persona baru</string>
+    <string name="feature_library_persona_edit">Ubah persona</string>
+    <string name="feature_library_personas_empty_title">Belum ada persona</string>
+    <string name="feature_library_personas_empty_body">Tanpa persona, kamu dipanggil \"User\" di chat. Tambahkan satu untuk mengatur namamu dan deskripsi yang diketahui karakter.</string>
+    <string name="feature_library_persona_name">Nama</string>
+    <string name="feature_library_persona_description">Deskripsi</string>
+    <string name="feature_library_persona_position">Posisi deskripsi</string>
+    <string name="feature_library_persona_position_prompt">Di prompt</string>
+    <string name="feature_library_persona_position_depth">Di kedalaman</string>
+    <string name="feature_library_persona_position_none">Tidak ada</string>
+    <string name="feature_library_persona_depth">Kedalaman</string>
 </resources>

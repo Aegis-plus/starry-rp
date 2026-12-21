@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_connections_title">Connections</string>
+    <string name="feature_connections_back">Back</string>
+    <string name="feature_connections_add">Add connection</string>
+    <string name="feature_connections_empty_title">No connections yet</string>
+    <string name="feature_connections_empty_body">Add an API (OpenAI-compatible, Claude, Gemini, OpenRouter) or a local backend (KoboldCpp, llama.cpp, Ollama) to start chatting.</string>
+    <string name="feature_connections_new">New connection</string>
+    <string name="feature_connections_edit">Edit connection</string>
+    <string name="feature_connections_save">Save</string>
+    <string name="feature_connections_delete">Delete</string>
+    <string name="feature_connections_delete_title">Delete this connection?</string>
+    <string name="feature_connections_cancel">Cancel</string>
+    <string name="feature_connections_name">Name</string>
+    <string name="feature_connections_provider">API</string>
+    <string name="feature_connections_base_url">Base URL</string>
+    <string name="feature_connections_url_invalid">Enter an http:// or https:// address</string>
+    <string name="feature_connections_url_public">Unencrypted http:// is only allowed for this device and your local network. Use https://.</string>
+    <string name="feature_connections_url_local">Local network, unencrypted</string>
+    <string name="feature_connections_api_key">API key</string>
+    <string name="feature_connections_api_key_optional">API key (optional)</string>
+    <string name="feature_connections_api_key_saved">••••••••</string>
+    <string name="feature_connections_api_key_saved_body">Saved encrypted on this device. Leave blank to keep it.</string>
+    <string name="feature_connections_api_key_clear">Remove</string>
+    <string name="feature_connections_api_key_toggle">Show or hide the key</string>
+    <string name="feature_connections_model">Model</string>
+    <string name="feature_connections_fetch_models">Fetch models</string>
+    <plurals name="feature_connections_models_count">
+        <item quantity="one">%1$d model available</item>
+        <item quantity="other">%1$d models available</item>
+    </plurals>
+    <string name="feature_connections_test">Test connection</string>
+    <string name="feature_connections_test_ok">Connected</string>
+    <plurals name="feature_connections_test_ok_models">
+        <item quantity="one">Connected, %1$d model</item>
+        <item quantity="other">Connected, %1$d models</item>
+    </plurals>
+    <string name="feature_connections_prompt">Prompt</string>
+    <string name="feature_connections_none">None</string>
+    <string name="feature_connections_instruct">Instruct template</string>
+    <string name="feature_connections_context">Context template</string>
+    <string name="feature_connections_preset">Prompt preset</string>
+    <string name="feature_connections_system_prompt">System prompt</string>
+    <string name="feature_connections_system_prompt_body">Leave blank to use the preset\'s</string>
+    <string name="feature_connections_use_system_prompt">Send system prompt as the API\'s system field</string>
+    <string name="feature_connections_show_reasoning">Request and show model reasoning</string>
+    <string name="feature_connections_sampler">Generation</string>
+    <string name="feature_connections_max_tokens">Max response tokens</string>
+    <string name="feature_connections_context_size">Context size</string>
+    <string name="feature_connections_temperature">Temperature</string>
+    <string name="feature_connections_frequency_penalty">Frequency penalty</string>
+    <string name="feature_connections_presence_penalty">Presence penalty</string>
+    <string name="feature_connections_repetition_penalty">Repetition penalty</string>
+    <string name="feature_connections_streaming">Stream the response</string>
+</resources>

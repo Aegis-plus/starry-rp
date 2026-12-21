@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feature_connections_title">Koneksi</string>
+    <string name="feature_connections_back">Kembali</string>
+    <string name="feature_connections_add">Tambah koneksi</string>
+    <string name="feature_connections_empty_title">Belum ada koneksi</string>
+    <string name="feature_connections_empty_body">Tambahkan API (kompatibel OpenAI, Claude, Gemini, OpenRouter) atau backend lokal (KoboldCpp, llama.cpp, Ollama) untuk mulai mengobrol.</string>
+    <string name="feature_connections_new">Koneksi baru</string>
+    <string name="feature_connections_edit">Ubah koneksi</string>
+    <string name="feature_connections_save">Simpan</string>
+    <string name="feature_connections_delete">Hapus</string>
+    <string name="feature_connections_delete_title">Hapus koneksi ini?</string>
+    <string name="feature_connections_cancel">Batal</string>
+    <string name="feature_connections_name">Nama</string>
+    <string name="feature_connections_provider">API</string>
+    <string name="feature_connections_base_url">URL dasar</string>
+    <string name="feature_connections_url_invalid">Masukkan alamat http:// atau https://</string>
+    <string name="feature_connections_url_public">http:// tanpa enkripsi hanya diizinkan untuk perangkat ini dan jaringan lokal. Gunakan https://.</string>
+    <string name="feature_connections_url_local">Jaringan lokal, tanpa enkripsi</string>
+    <string name="feature_connections_api_key">Kunci API</string>
+    <string name="feature_connections_api_key_optional">Kunci API (opsional)</string>
+    <string name="feature_connections_api_key_saved">••••••••</string>
+    <string name="feature_connections_api_key_saved_body">Tersimpan terenkripsi di perangkat ini. Kosongkan untuk mempertahankannya.</string>
+    <string name="feature_connections_api_key_clear">Hapus</string>
+    <string name="feature_connections_api_key_toggle">Tampilkan atau sembunyikan kunci</string>
+    <string name="feature_connections_model">Model</string>
+    <string name="feature_connections_fetch_models">Ambil daftar model</string>
+    <plurals name="feature_connections_models_count">
+        <item quantity="one">%1$d model tersedia</item>
+        <item quantity="other">%1$d model tersedia</item>
+    </plurals>
+    <string name="feature_connections_test">Uji koneksi</string>
+    <string name="feature_connections_test_ok">Terhubung</string>
+    <plurals name="feature_connections_test_ok_models">
+        <item quantity="one">Terhubung, %1$d model</item>
+        <item quantity="other">Terhubung, %1$d model</item>
+    </plurals>
+    <string name="feature_connections_prompt">Prompt</string>
+    <string name="feature_connections_none">Tidak ada</string>
+    <string name="feature_connections_instruct">Template instruct</string>
+    <string name="feature_connections_context">Template konteks</string>
+    <string name="feature_connections_preset">Preset prompt</string>
+    <string name="feature_connections_system_prompt">Prompt sistem</string>
+    <string name="feature_connections_system_prompt_body">Kosongkan untuk memakai prompt dari preset</string>
+    <string name="feature_connections_use_system_prompt">Kirim prompt sistem sebagai kolom system API</string>
+    <string name="feature_connections_show_reasoning">Minta dan tampilkan penalaran model</string>
+    <string name="feature_connections_sampler">Generasi</string>
+    <string name="feature_connections_max_tokens">Token respons maks.</string>
+    <string name="feature_connections_context_size">Ukuran konteks</string>
+    <string name="feature_connections_temperature">Temperatur</string>
+    <string name="feature_connections_frequency_penalty">Penalti frekuensi</string>
+    <string name="feature_connections_presence_penalty">Penalti kehadiran</string>
+    <string name="feature_connections_repetition_penalty">Penalti pengulangan</string>
+    <string name="feature_connections_streaming">Streaming respons</string>
+</resources>

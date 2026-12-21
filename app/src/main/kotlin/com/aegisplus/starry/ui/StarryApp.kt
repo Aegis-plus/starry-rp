@@ -2,7 +2,10 @@ package com.aegisplus.starry.ui
 
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.currentWindowAdaptiveInfo
 import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffoldDefaults
+import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteType
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
@@ -25,7 +28,12 @@ fun StarryApp() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = backStackEntry?.destination
 
+    // Tabs only on the four top-level screens; chat, editors etc. use the whole window.
+    val onTopLevel = currentDestination == null || TopLevelDestination.entries.any { currentDestination.isOn(it) }
+    val adaptiveType = NavigationSuiteScaffoldDefaults.navigationSuiteType(currentWindowAdaptiveInfo())
+
     NavigationSuiteScaffold(
+        layoutType = if (onTopLevel) adaptiveType else NavigationSuiteType.None,
         navigationSuiteItems = {
             TopLevelDestination.entries.forEach { destination ->
                 val selected = currentDestination.isOn(destination)

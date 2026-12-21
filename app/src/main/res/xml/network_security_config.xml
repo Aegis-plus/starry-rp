@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Cleartext (http://) is needed for local backends (KoboldCpp, llama.cpp, Ollama...) on this
+  device or the LAN. Network security config cannot express IP ranges, so it is permitted here
+  and core:llm (Http.kt + UrlSecurity) refuses http:// to any host that is not local.
+-->
+<network-security-config xmlns:tools="http://schemas.android.com/tools">
+    <base-config cleartextTrafficPermitted="true" tools:ignore="InsecureBaseConfiguration">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -52,13 +52,75 @@ import com.aegisplus.starry.core.designsystem.component.StarryAvatar
 import com.aegisplus.starry.core.designsystem.theme.StarryTheme
 import com.aegisplus.starry.core.model.Character
 import java.time.Instant
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.outlined.FileDownload
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
+import kotlinx.coroutines.launch
+import java.io.IOException
 
 @Composable
-internal fun CharactersRoute(viewModel: CharactersViewModel = hiltViewModel()) {
+internal fun CharactersRoute(
+    onOpenCharacter: (String) -> Unit,
+    onStartChat: (String) -> Unit,
+    viewModel: CharactersViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val importing by viewModel.importing.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val resources = LocalResources.current
+    val scope = rememberCoroutineScope()
+    val snackbar = remember { SnackbarHostState() }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        uris.forEach { uri ->
+            scope.launch {
+                try {
+                    val doc = DocumentFiles.read(context, uri)
+                    viewModel.import(doc.bytes, doc.name)
+                } catch (e: IOException) {
+                    viewModel.importReadFailed(uri.lastPathSegment, e.message)
+                } catch (e: SecurityException) {
+                    viewModel.importReadFailed(uri.lastPathSegment, e.message)
+                }
+            }
+        }
+    }
+    LaunchedEffect(viewModel) {
+        viewModel.events.collect { event ->
+            when (event) {
+                is CharactersEvent.Imported -> {
+                    val result = snackbar.showSnackbar(
+                        message = resources.getString(R.string.feature_characters_imported, event.character.name),
+                        actionLabel = resources.getString(R.string.feature_characters_chat),
+                        duration = SnackbarDuration.Short,
+                    )
+                    if (result == SnackbarResult.ActionPerformed) onStartChat(event.character.id)
+                }
+                is CharactersEvent.ImportFailed -> snackbar.showSnackbar(
+                    resources.getString(R.string.feature_characters_import_failed, event.fileName ?: "?") +
+                        (event.reason?.let { "\n$it" } ?: ""),
+                    duration = SnackbarDuration.Long,
+                )
+                is CharactersEvent.Created -> onOpenCharacter(event.character.id)
+            }
+        }
+    }
     CharactersScreen(
         state = state,
+        importing = importing,
+        snackbar = snackbar,
         onCreate = viewModel::create,
+        onImport = { importLauncher.launch(DocumentFiles.CARD_MIME_TYPES) },
+        onOpen = { onOpenCharacter(it.id) },
         onToggleFavorite = viewModel::toggleFavorite,
         onDelete = viewModel::delete,
     )
@@ -69,6 +131,10 @@ internal fun CharactersRoute(viewModel: CharactersViewModel = hiltViewModel()) {
 internal fun CharactersScreen(
     state: CharactersUiState,
     onCreate: (String) -> Unit,
+    onImport: () -> Unit,
+    onOpen: (Character) -> Unit,
+    importing: Boolean = false,
+    snackbar: SnackbarHostState = remember { SnackbarHostState() },
     onToggleFavorite: (Character) -> Unit,
     onDelete: (Character) -> Unit,
 ) {
@@ -82,9 +148,19 @@ internal fun CharactersScreen(
         topBar = {
             TopAppBar(
                 title = { Text(stringResource(R.string.feature_characters_title)) },
+                actions = {
+                    if (importing) {
+                        CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp), strokeWidth = 2.dp)
+                    } else {
+                        IconButton(onClick = onImport) {
+                            Icon(Icons.Outlined.FileDownload, stringResource(R.string.feature_characters_import))
+                        }
+                    }
+                },
                 scrollBehavior = scrollBehavior,
             )
         },
+        snackbarHost = { SnackbarHost(snackbar) },
         floatingActionButton = {
             ExtendedFloatingActionButton(
                 onClick = { showCreate = true },
@@ -103,6 +179,9 @@ internal fun CharactersScreen(
                     body = stringResource(R.string.feature_characters_empty_body),
                     icon = Icons.Outlined.PersonOutline,
                     modifier = Modifier.padding(padding),
+                    action = {
+                        TextButton(onClick = onImport) { Text(stringResource(R.string.feature_characters_import)) }
+                    },
                 )
             } else {
                 LazyVerticalGrid(
@@ -115,6 +194,7 @@ internal fun CharactersScreen(
                     items(state.characters, key = { it.id }) { character ->
                         CharacterCard(
                             character = character,
+                            onClick = { onOpen(character) },
                             onToggleFavorite = { onToggleFavorite(character) },
                             onLongPress = { pendingDelete = character.id },
                         )
@@ -157,13 +237,14 @@ internal fun CharactersScreen(
 @Composable
 private fun CharacterCard(
     character: Character,
+    onClick: () -> Unit,
     onToggleFavorite: () -> Unit,
     onLongPress: () -> Unit,
 ) {
     ElevatedCard(
         modifier = Modifier
             .fillMaxWidth()
-            .combinedClickable(onClick = {}, onLongClick = onLongPress),
+            .combinedClickable(onClick = onClick, onLongClick = onLongPress),
     ) {
         Box {
             Column(
@@ -171,7 +252,7 @@ private fun CharacterCard(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                StarryAvatar(character.name, size = 72.dp)
+                StarryAvatar(character.name, size = 72.dp, imagePath = character.avatarPath)
                 Text(
                     character.name,
                     style = MaterialTheme.typography.titleMedium,
@@ -228,7 +309,7 @@ private fun CharactersPreview() {
                     Character(id = "2", name = "Eldoria", createdAt = now, updatedAt = now),
                 ),
             ),
-            onCreate = {}, onToggleFavorite = {}, onDelete = {},
+            onCreate = {}, onImport = {}, onOpen = {}, onToggleFavorite = {}, onDelete = {},
         )
     }
 }

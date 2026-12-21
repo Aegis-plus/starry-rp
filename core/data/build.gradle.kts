@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.starry.android.library)
     alias(libs.plugins.starry.hilt)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 dependencies {
@@ -11,5 +12,7 @@ dependencies {
     api(project(":core:llm"))
     implementation(project(":core:card"))
     implementation(project(":core:stformat"))
+    implementation(libs.kotlinx.serialization.json)
     testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.androidx.datastore.preferences)
 }

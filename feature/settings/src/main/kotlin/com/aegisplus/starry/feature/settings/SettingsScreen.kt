@@ -9,11 +9,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Code
 import androidx.compose.material.icons.outlined.Contrast
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.Gavel
+import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -52,7 +54,7 @@ private const val SILLYTAVERN_URL = "https://github.com/SillyTavern/SillyTavern"
 private const val LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html"
 
 @Composable
-internal fun SettingsRoute(viewModel: SettingsViewModel = hiltViewModel()) {
+internal fun SettingsRoute(onOpenConnections: () -> Unit, viewModel: SettingsViewModel = hiltViewModel()) {
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     settings?.let {
         SettingsScreen(
@@ -61,6 +63,7 @@ internal fun SettingsRoute(viewModel: SettingsViewModel = hiltViewModel()) {
             onAmoled = viewModel::setAmoledDark,
             onDynamicColor = viewModel::setDynamicColor,
             onChatStyle = viewModel::setChatStyle,
+            onOpenConnections = onOpenConnections,
         )
     }
 }
@@ -73,6 +76,7 @@ internal fun SettingsScreen(
     onAmoled: (Boolean) -> Unit,
     onDynamicColor: (Boolean) -> Unit,
     onChatStyle: (ChatStyle) -> Unit,
+    onOpenConnections: () -> Unit,
     dynamicColorSupported: Boolean = supportsDynamicColor(),
 ) {
     val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
@@ -93,6 +97,15 @@ internal fun SettingsScreen(
                 .padding(padding)
                 .verticalScroll(rememberScrollState()),
         ) {
+            SectionHeader(stringResource(R.string.feature_settings_ai))
+            ListItem(
+                modifier = Modifier.clickable(onClick = onOpenConnections),
+                leadingContent = { Icon(Icons.Outlined.Hub, contentDescription = null) },
+                supportingContent = { Text(stringResource(R.string.feature_settings_connections_body)) },
+                trailingContent = { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null) },
+            ) { Text(stringResource(R.string.feature_settings_connections)) }
+
+            HorizontalDivider(Modifier.padding(vertical = 8.dp))
             SectionHeader(stringResource(R.string.feature_settings_appearance))
 
             ListItem(
@@ -235,6 +248,6 @@ private fun ChatStyle.label() = when (this) {
 @Composable
 private fun SettingsPreview() {
     StarryTheme {
-        SettingsScreen(AppSettings(), {}, {}, {}, {}, dynamicColorSupported = true)
+        SettingsScreen(AppSettings(), {}, {}, {}, {}, {}, dynamicColorSupported = true)
     }
 }

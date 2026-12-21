@@ -8,4 +8,5 @@ dependencies {
     api(libs.androidx.compose.ui)
     api(libs.androidx.compose.material.iconsExtended)
     implementation(libs.material.color.utilities)
+    implementation(libs.coil.compose)
 }

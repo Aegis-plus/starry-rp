@@ -2,6 +2,7 @@
 <resources>
     <string name="feature_home_title">Starry</string>
     <string name="feature_home_empty_title">No chats yet</string>
-    <string name="feature_home_empty_body">Pick a character to start your first conversation. Character import arrives in the next update.</string>
+    <string name="feature_home_empty_body">Pick a character to start your first conversation, or import a SillyTavern card in the Characters tab.</string>
     <string name="feature_home_browse_characters">Browse characters</string>
+    <string name="feature_home_writing">Writing…</string>
 </resources>

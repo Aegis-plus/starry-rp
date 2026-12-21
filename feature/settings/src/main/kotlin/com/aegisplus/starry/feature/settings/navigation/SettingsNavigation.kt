@@ -9,6 +9,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object SettingsDestination
 
-fun NavGraphBuilder.settingsScreen() {
-    composable<SettingsDestination> { SettingsRoute() }
+/** @param onOpenConnections open the connection list (feature:connections, wired by the app) */
+fun NavGraphBuilder.settingsScreen(onOpenConnections: () -> Unit) {
+    composable<SettingsDestination> { SettingsRoute(onOpenConnections = onOpenConnections) }
 }

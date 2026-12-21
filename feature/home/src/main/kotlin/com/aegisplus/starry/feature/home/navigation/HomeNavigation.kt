@@ -9,8 +9,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data object HomeDestination
 
-fun NavGraphBuilder.homeScreen(onBrowseCharacters: () -> Unit) {
+/** @param onOpenChat open a chat (feature:chat, wired by the app) */
+fun NavGraphBuilder.homeScreen(onBrowseCharacters: () -> Unit, onOpenChat: (chatId: String) -> Unit) {
     composable<HomeDestination> {
-        HomeRoute(onBrowseCharacters = onBrowseCharacters)
+        HomeRoute(onBrowseCharacters = onBrowseCharacters, onOpenChat = onOpenChat)
     }
 }

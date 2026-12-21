@@ -12,4 +12,18 @@
     <string name="feature_library_quick_replies">Quick Replies</string>
     <string name="feature_library_quick_replies_body">One-tap buttons above the message box</string>
     <string name="feature_library_coming">Phase %1$s</string>
+    <string name="feature_library_back">Back</string>
+    <string name="feature_library_save">Save</string>
+    <string name="feature_library_delete">Delete</string>
+    <string name="feature_library_persona_new">New persona</string>
+    <string name="feature_library_persona_edit">Edit persona</string>
+    <string name="feature_library_personas_empty_title">No personas yet</string>
+    <string name="feature_library_personas_empty_body">Without a persona you are called \"User\" in chats. Add one to set your name and a description the character knows.</string>
+    <string name="feature_library_persona_name">Name</string>
+    <string name="feature_library_persona_description">Description</string>
+    <string name="feature_library_persona_position">Description position</string>
+    <string name="feature_library_persona_position_prompt">In prompt</string>
+    <string name="feature_library_persona_position_depth">At depth</string>
+    <string name="feature_library_persona_position_none">None</string>
+    <string name="feature_library_persona_depth">Depth</string>
 </resources>

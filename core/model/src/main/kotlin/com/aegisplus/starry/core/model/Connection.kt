@@ -53,6 +53,13 @@ data class ConnectionProfile(
     val promptPreset: String? = null,
     /** Main system prompt override; null = preset's. */
     val systemPrompt: String? = null,
+    /**
+     * Claude / Gemini: send leading system messages as the API's system prompt
+     * (ST `use_sysprompt`, off by default). Added by agent B.
+     */
+    val useSystemPrompt: Boolean = false,
+    /** Request and show the API's separate reasoning (ST `show_thoughts`, on by default). Added by agent B. */
+    val showReasoning: Boolean = true,
 ) {
     val apiKeySecretName: String get() = "api_key_$id"
 }
