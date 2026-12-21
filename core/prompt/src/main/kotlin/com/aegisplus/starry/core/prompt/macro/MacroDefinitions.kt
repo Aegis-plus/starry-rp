@@ -300,7 +300,7 @@ internal object MomentFormat {
     private val MONTHS = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
     private val DAYS = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
     private val TOKENS = Regex(
-        "\\[[^\\]]*]|LTS|LT|LLLL|LLL|LL|L|llll|lll|ll|l|MMMM|MMM|MM|Mo|M|DDDD|DDD|Do|DD|D|dddd|ddd|dd|do|d|E|e|YYYYYY|YYYY|YY|Y|gggg|gg|GGGG|GG|ww|w|WW|W|Qo|Q|A|a|HH|H|hh|h|kk|k|mm|m|ss|s|SSS|SS|S|ZZ|Z|X|x",
+        "\\[[^\\]]*\\]|LTS|LT|LLLL|LLL|LL|L|llll|lll|ll|l|MMMM|MMM|MM|Mo|M|DDDD|DDD|Do|DD|D|dddd|ddd|dd|do|d|E|e|YYYYYY|YYYY|YY|Y|gggg|gg|GGGG|GG|ww|w|WW|W|Qo|Q|A|a|HH|H|hh|h|kk|k|mm|m|ss|s|SSS|SS|S|ZZ|Z|X|x",
     )
 
     private fun ordinal(n: Int): String {

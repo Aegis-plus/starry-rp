@@ -6,8 +6,8 @@ package com.aegisplus.starry.feature.chat
  * Full macro support lives in core:prompt.
  */
 internal object DisplayMacros {
-    private val charMacro = Regex("""\{\{char}}|<BOT>|<CHAR>""", RegexOption.IGNORE_CASE)
-    private val userMacro = Regex("""\{\{user}}|<USER>""", RegexOption.IGNORE_CASE)
+    private val charMacro = Regex("""\{\{char\}\}|<BOT>|<CHAR>""", RegexOption.IGNORE_CASE)
+    private val userMacro = Regex("""\{\{user\}\}|<USER>""", RegexOption.IGNORE_CASE)
 
     fun substitute(text: String, charName: String, userName: String): String {
         if (!text.contains("{{") && !text.contains('<')) return text

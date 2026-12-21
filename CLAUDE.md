@@ -17,7 +17,7 @@ Terakhir diperbarui: 2026-12-21
 |---|---|---|
 | Rencana | `docs/01`–`docs/07` | ✅ selesai |
 | **F0** Fondasi | multi-modul, convention plugins, tema M3, navigasi 4 tab, Room, DataStore, Tink SecretStore, harness golden test, CI | ✅ selesai (commit `6c44068`) |
-| **F1** Core Chat (MVP) | import kartu, koneksi LLM + streaming, mesin prompt v1, layar chat, persona, GenerationService | ✅ selesai (belum diuji di perangkat) |
+| **F1** Core Chat (MVP) | import kartu, koneksi LLM + streaming, mesin prompt v1, layar chat, persona, GenerationService | ✅ selesai; crash regex ICU saat buka chat diperbaiki |
 | **F2** | World Info, dll. (lihat `docs/07-ROADMAP.md`) | ⏳ berikutnya |
 | F3–F6 | lihat `docs/07-ROADMAP.md` | belum |
 
@@ -69,12 +69,20 @@ export ANDROID_HOME=$HOME/.android-sdk     # atau tulis sdk.dir di local.propert
   Di cloud container, SDK dipasang dari `dl.google.com` (lingkungan "starry-rp"
   mengizinkannya): unduh `commandlinetools-linux-*_latest.zip`, lalu
   `sdkmanager "platform-tools" "platforms;android-37.2" "build-tools;37.0.0"`.
-- Tidak ada `/dev/kvm` di cloud container → emulator tidak bisa dijalankan.
-  Verifikasi lewat unit test, lint, dan build; uji visual di perangkat user
-  (APK dari artifact GitHub Actions `starry-debug-apk`).
+- Tidak ada `/dev/kvm` di cloud container. Emulator **bisa** jalan dengan emulasi software
+  (`ANDROID_I_WANT_MY_TCG=yes emulator -avd <avd> -no-window -accel off`, image
+  `system-images;android-34;default;x86_64`, boot ±7 menit) — cukup untuk cek crash saat layar
+  dibuka (`adb logcat`), tetapi terlalu lambat untuk mengetik/menavigasi banyak langkah.
+  Uji lengkap tetap di perangkat user (APK dari artifact GitHub Actions `starry-debug-apk`).
 - Sebelum commit: `test`, `:app:lintDebug` (0 error), dan `:app:assembleDebug` harus lolos.
 
 ## Gotcha yang sudah ditemukan (jangan diulang)
+
+- **Regex di Android = ICU, bukan regex JVM.** `}` / `]` literal dan `{` yang bukan
+  kuantifier `{n,m}` **wajib di-escape** (`\{\{char\}\}`, bukan `\{\{char}}`). JVM menerimanya
+  sehingga unit test lolos, tetapi di perangkat langsung `PatternSyntaxException` (F1: setiap chat
+  crash saat dibuka). `AndroidRegexCompatTest` (core:prompt) memindai semua literal regex di
+  `src/main` dan gagal bila ada yang ditolak ICU.
 
 - **Kotlin tetap 2.4.x.** Hilt 2.61 hanya membaca metadata Kotlin ≤ 2.4;
   Kotlin 2.5 membuat `hiltJavaCompileDebug` gagal. Naikkan hanya setelah Hilt mendukung.

@@ -360,14 +360,14 @@ internal class MacroEngine(val registry: MacroRegistry) {
         /** Marker used by `{{else}}` (same control characters as ST). */
         const val ELSE_MARKER = "\u0000\u001FELSE\u001F\u0000"
 
-        private val LEGACY_TIME = Regex("\\{\\{time_(UTC[+-]\\d+)}}", RegexOption.IGNORE_CASE)
+        private val LEGACY_TIME = Regex("\\{\\{time_(UTC[+-]\\d+)\\}\\}", RegexOption.IGNORE_CASE)
         private val USER_MARKER = Regex("<USER>", RegexOption.IGNORE_CASE)
         private val BOT_MARKER = Regex("<BOT>", RegexOption.IGNORE_CASE)
         private val CHAR_MARKER = Regex("<CHAR>", RegexOption.IGNORE_CASE)
         private val GROUP_MARKER = Regex("<GROUP>", RegexOption.IGNORE_CASE)
         private val CHAR_IF_NOT_GROUP_MARKER = Regex("<CHARIFNOTGROUP>", RegexOption.IGNORE_CASE)
-        private val UNESCAPE_BRACES = Regex("\\\\([{}])")
-        private val LEGACY_TRIM = Regex("(?:\\r?\\n)*\\{\\{trim}}(?:\\r?\\n)*", RegexOption.IGNORE_CASE)
+        private val UNESCAPE_BRACES = Regex("\\\\([\\{\\}])")
+        private val LEGACY_TRIM = Regex("(?:\\r?\\n)*\\{\\{trim\\}\\}(?:\\r?\\n)*", RegexOption.IGNORE_CASE)
 
         /** Port of `MacroEngine.trimScopedContent` (trim + dedent by the first line's indent). */
         fun trimScopedContent(content: String): String {

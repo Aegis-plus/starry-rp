@@ -55,7 +55,7 @@ internal object DocumentFiles {
 
     /** A file name safe for SAF from a character name. */
     fun safeFileName(name: String, extension: String): String {
-        val base = name.replace(Regex("""[\\/:*?"<>|\p{Cntrl}]"""), "_").trim().trim('.').ifEmpty { "character" }
+        val base = name.replace(Regex("""[\\/:*?"<>|\p{Cc}]"""), "_").trim().trim('.').ifEmpty { "character" }
         return "$base.$extension"
     }
 }

@@ -1106,7 +1106,7 @@ private class Build(val req: PromptRequest, val tokens: TokenCounter) {
         const val FORCE_FIRST = 1
         const val FORCE_LAST = 2
         const val TOKEN_PADDING = 64
-        val NAME_RE = Regex("\\{\\{name}}", RegexOption.IGNORE_CASE)
+        val NAME_RE = Regex("\\{\\{name\\}\\}", RegexOption.IGNORE_CASE)
     }
 }
 
